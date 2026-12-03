@@ -12,8 +12,9 @@ It has a dark and a light mode, and the colours are inspired by [astronet.dk](ht
 
 ## Features
 
-- **Text mode:** monospace everywhere, one character size, a column at most 80 characters wide.
-  The control panels (UCP and MCP), member list and search get a wider page for their tables.
+- **Text mode:** monospace everywhere and one character size, using the whole width of the screen.
+  Lists adapt to the room they actually get: a forum list squeezed next to a sidebar drops its columns
+  instead of breaking names into one letter per line.
 - **Dark and light mode:** follows the device setting until the reader picks one with `[Dark]` / `[Light]`
   in the title bar. The choice is remembered in that browser.
 - **Images off by default:** every image in a post becomes one line of text, such as `[IMG] m31_mosaic.jpg 44.8 KiB`.
@@ -23,6 +24,7 @@ It has a dark and a light mode, and the colours are inspired by [astronet.dk](ht
   Smilies are shown as their text code, so `:)` stays `:)`.
 - **Other attachments** become one line: `[ZIP] settings.zip (340 KiB) Downloaded 14 times`.
 - **Phones:** forum lists take two lines per forum, and posts put the name and time above the text, so the text gets the full width.
+- **Recent Topics:** the side box from the [Recent Topics](https://github.com/sajaki/RecentTopics) extension (avathar/recenttopics) is styled to match.
 - **Danish labels** for the switches (`[Mørk]`, `[Lys]`, `[Vis billeder]`) when the board language is Danish. Everything else uses the board's own language files.
 
 ## Requirements

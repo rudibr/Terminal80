@@ -195,20 +195,12 @@ dfn { display: none; }
    ========================================================== */
 
 .wrap {
-	max-width: 82ch;              /* 80 columns + 1ch padding each side */
+	max-width: none;              /* the whole screen width */
 	min-width: 0;
 	margin: 0 auto;
 	padding: 0 1ch;
 	border: 0;
 	background: none;
-}
-
-/* The board's control panels need more room for their tables. */
-.section-ucp .wrap,
-.section-mcp .wrap,
-.section-memberlist .wrap,
-.section-search .wrap {
-	max-width: 112ch;
 }
 
 .page-body { margin: 0.3em 0; clear: both; }
@@ -350,10 +342,11 @@ h2.forum-title {
 }
 .page-body h2 a { color: var(--t80-strong); }
 
-p.time, p.responsive-center.time {
+p.time, p.responsive-center.time, .page-body p.right.time {
 	color: var(--t80-dim);
-	float: right;
-	margin: 0;
+	float: none;
+	display: inline-block;
+	margin: 0 3ch 0 0;
 }
 .page-body > p:not(.time) { margin: 0.3em 0; }
 
@@ -429,6 +422,20 @@ ul.topiclist dd.mark, ul.topiclist dd.moderation, ul.topiclist dd.option, ul.top
 	width: auto;
 }
 
+/* Lists adapt to the room they get, not to the screen: a list squeezed next to
+   a sidebar drops its columns instead of breaking names into one letter per line. */
+.forabg, .forumbg { container-type: inline-size; }
+ul.topiclist dt { min-width: 16ch; }
+
+@container (max-width: 78ch) {
+	ul.topiclist dd.lastpost { display: none; }
+}
+@container (max-width: 46ch) {
+	ul.topiclist dd.topics, ul.topiclist dd.posts, ul.topiclist dd.views { display: none; }
+	ul.topiclist li.row .responsive-show { display: block !important; color: var(--t80-dim); }
+	ul.topiclist li.row .responsive-show strong { color: var(--t80-dim); font-weight: normal; }
+}
+
 /* Category / column header line: gold uppercase, rule below */
 ul.topiclist li.header {
 	border-bottom: 1px solid var(--t80-line);
@@ -495,6 +502,51 @@ a.subforum .icon + .sr-only { display: none !important; }
 
 /* Empty lists */
 .panel p:only-child, .forumbg + .panel { margin: 0.3em 0; }
+
+/* "Recent Topics" extension (avathar/recenttopics), side box */
+#phpbbsection { overflow: visible; display: flex; gap: 0 3ch; align-items: flex-start; }
+#phpbbsection > .index-left { order: 1; flex: 1 1 auto; min-width: 0; width: auto; overflow: visible; }
+#phpbbsection > .index-right { order: 2; flex: 0 0 40ch; width: 40ch; margin: 0; float: none; }
+#recent-topics-box { margin-top: 0.6em; }
+#recent-topics-box li.header dl { display: block; }
+#recent-topics-box li.header dt { display: none; }
+#recent-topics-box li.header dd.list-inner,
+#recent-topics-box ul.topiclist li.header dd.list-inner {
+	display: block !important;
+	width: auto;
+	text-align: left;
+	padding: 0;
+	color: var(--t80-hi);
+}
+#recent-topics ul { margin: 0; padding: 0; }
+#recent-topics li.row { border: 0; margin: 0; padding: 0; }
+#phpbbsection #recent-topics li.row dl { display: block; padding: 0 0 0.3em; margin: 0; }   /* beats the extension's own CSS, which loads later */
+#recent-topics li.row dl::after { content: none; }
+#recent-topics dt { min-width: 0; padding: 0; margin: 0; }
+#recent-topics dt .list-inner { padding: 0 0 0 1.5ch; margin: 0; position: relative; }
+#recent-topics li.row:hover { background: var(--t80-mark); }
+#recent-topics a.topictitle { margin: 0; }
+#recent-topics .forum-links,
+#recent-topics a.forum-link { color: var(--t80-dim); }
+#recent-topics dd.lastpost,
+#recent-topics li.row dd.lastpost {
+	display: block;
+	position: static;
+	width: auto;
+	padding: 0 0 0 1.5ch;
+	text-align: left;
+	color: var(--t80-dim);
+}
+#recent-topics dd.lastpost > span { white-space: normal; }
+#recent-topics dd.lastpost a[title] { display: none; }
+#recent-topics dd.status-icons { display: none; }
+#recent-topics .row-item-link { display: none; }
+
+@media (max-width: 1024px) {
+	#phpbbsection { display: block; }
+	#phpbbsection > .index-right { width: auto; }
+	#recent-topics-box { margin-bottom: 0.6em; }
+}
 
 /* Statistics blocks under the board index */
 .stat-block { margin: 0.6em 0 0; clear: both; }
