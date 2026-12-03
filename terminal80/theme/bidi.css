@@ -1,0 +1,2 @@
+/* Terminal80: phpBB links this file from the active style for right-to-left languages, so pass it on to prosilver. */
+@import url("../../prosilver/theme/bidi.css");
